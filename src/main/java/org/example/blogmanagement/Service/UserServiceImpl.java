@@ -1,11 +1,16 @@
 package org.example.blogmanagement.Service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.blogmanagement.Dto.PagedResponse;
 import org.example.blogmanagement.Model.User;
 import org.example.blogmanagement.Dto.UserDto;
 
 import org.example.blogmanagement.Repository.UserRepository;
 import org.example.blogmanagement.Service.UserService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -68,5 +73,25 @@ public class UserServiceImpl implements UserService {
             throw new RuntimeException("User not found with id: " + id);
         }
         userRepository.deleteById(id);
+    }
+
+    @Override
+    public PagedResponse<UserDto> getAllUsersPaged(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+        Page<User> userPage = userRepository.findAll(pageable);
+
+        List<UserDto> userDtos = userPage.getContent()
+                .stream()
+                .map(this::convertToDto)
+                .collect(Collectors.toList());
+
+        return new PagedResponse<>(
+                userDtos,
+                userPage.getNumber(),
+                userPage.getSize(),
+                userPage.getTotalElements(),
+                userPage.getTotalPages(),
+                userPage.isLast()
+        );
     }
 }

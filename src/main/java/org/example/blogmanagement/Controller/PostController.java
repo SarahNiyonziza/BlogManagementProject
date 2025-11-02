@@ -1,6 +1,7 @@
 package org.example.blogmanagement.Controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.blogmanagement.Dto.PagedResponse;
 import org.example.blogmanagement.Service.PostService;
 import org.example.blogmanagement.Model.Post;
 import org.springframework.http.ResponseEntity;
@@ -39,5 +40,13 @@ public class PostController {
     public ResponseEntity<Void> deletePost(@PathVariable String id) {
         postService.deletePost(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/paged")
+    public ResponseEntity<PagedResponse<Post>> getAllPostsPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sortBy
+    ) {
+        return ResponseEntity.ok(postService.getAllPostsPaged(page, size, sortBy));
     }
 }

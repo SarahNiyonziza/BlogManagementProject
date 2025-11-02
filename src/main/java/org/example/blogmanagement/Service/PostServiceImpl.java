@@ -1,9 +1,13 @@
 package org.example.blogmanagement.Service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.blogmanagement.Service.PostService;
+import org.example.blogmanagement.Dto.PagedResponse;
 import org.example.blogmanagement.Model.Post;
 import org.example.blogmanagement.Repository.PostRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -45,5 +49,19 @@ public class PostServiceImpl implements PostService {
             throw new RuntimeException("Post not found");
         }
         postRepository.deleteById(id);
+    }
+    @Override
+    public PagedResponse<Post> getAllPostsPaged(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+        Page<Post> postPage = postRepository.findAll(pageable);
+
+        return new PagedResponse<>(
+                postPage.getContent(),
+                postPage.getNumber(),
+                postPage.getSize(),
+                postPage.getTotalElements(),
+                postPage.getTotalPages(),
+                postPage.isLast()
+        );
     }
 }

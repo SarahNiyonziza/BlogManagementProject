@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.example.blogmanagement.Dto.PagedResponse;
 import org.example.blogmanagement.Dto.UserDto;
 import org.example.blogmanagement.Service.UserService;
 import org.springframework.http.ResponseEntity;
@@ -97,4 +98,13 @@ public class UserController {
         userService.deleteUser(id);
         return ResponseEntity.ok("User deleted successfully");
     }
+    @GetMapping("/paged")
+    public ResponseEntity<PagedResponse<UserDto>> getAllUsersPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sortBy
+    ) {
+        return ResponseEntity.ok(userService.getAllUsersPaged(page, size, sortBy));
+    }
+
 }
