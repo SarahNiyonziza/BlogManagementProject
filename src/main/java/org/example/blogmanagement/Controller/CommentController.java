@@ -1,6 +1,7 @@
 package org.example.blogmanagement.Controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.blogmanagement.Dto.CommentDto;
 import org.example.blogmanagement.Dto.PagedResponse;
 import org.example.blogmanagement.Model.Comment;
 import org.example.blogmanagement.Service.CommentService;
@@ -19,7 +20,7 @@ public class CommentController {
     // Create a comment
     @PostMapping
     public ResponseEntity<Comment> createComment(@RequestBody Comment comment) {
-        return ResponseEntity.ok(commentService.createComment(comment));
+        return ResponseEntity.ok(commentService.createComment(new CommentDto()));
     }
 
     // Get all comments
