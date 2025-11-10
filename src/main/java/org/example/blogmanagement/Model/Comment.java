@@ -1,5 +1,6 @@
 package org.example.blogmanagement.Model;
 
+import jakarta.persistence.Column;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,7 +14,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Comment {
     @Id
     private String id;
-    private String postId;
+    private String post_id;
     private String author;
     private String content;
+    @Column(name = "users")
+    private  Long user_id;
 }

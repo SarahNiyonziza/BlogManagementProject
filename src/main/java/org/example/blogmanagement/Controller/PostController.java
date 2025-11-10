@@ -15,7 +15,7 @@ import java.util.List;
 public class PostController {
 
     private final PostService postService;
-
+    // for posting
     @PostMapping
     public ResponseEntity<Post> createPost(@RequestBody Post post) {
         return ResponseEntity.ok(postService.createPost(post));
@@ -25,7 +25,7 @@ public class PostController {
     public ResponseEntity<List<Post>> getAllPosts() {
         return ResponseEntity.ok(postService.getAllPosts());
     }
-
+// for getting user by id
     @GetMapping("/{id}")
     public ResponseEntity<Post> getPostById(@PathVariable String id) {
         return ResponseEntity.ok(postService.getPostById(id));
@@ -35,6 +35,7 @@ public class PostController {
     public ResponseEntity<Post> updatePost(@PathVariable String id, @RequestBody Post post) {
         return ResponseEntity.ok(postService.updatePost(id, post));
     }
+    // delete for id
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePost(@PathVariable String id) {

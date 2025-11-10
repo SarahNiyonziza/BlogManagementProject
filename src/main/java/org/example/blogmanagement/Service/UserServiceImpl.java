@@ -23,11 +23,11 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
     private UserDto convertToDto(User user) {
-        return new UserDto(user.getId(), user.getUsername(), user.getEmail(), user.getPassword());
+        return new UserDto(user.getUser_id(), user.getUsername(), user.getEmail(), user.getPassword());
     }
 
     private User convertToEntity(UserDto dto) {
-        return new User(dto.getId(), dto.getUsername(), dto.getEmail(), dto.getPassword());
+        return new User(dto.getUser_id(), dto.getUsername(), dto.getEmail(), dto.getPassword());
     }
 
     @Override

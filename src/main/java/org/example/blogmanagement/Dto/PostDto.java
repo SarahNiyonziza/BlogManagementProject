@@ -8,4 +8,5 @@ public class PostDto {
     private String title;
     private String content;
     private String author;
+    private Long User_id;
 }
